@@ -262,6 +262,82 @@ a {
   font-size: 0.9rem;
 }
 
+/* Team page */
+.team-hero {
+  padding-block: clamp(3rem, 8vh, 5rem);
+}
+
+.team-intro {
+  max-width: 760px;
+  text-align: center;
+}
+
+.team-intro .lead {
+  margin-bottom: 0;
+}
+
+.team-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+
+.team-card {
+  gap: 1rem;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.team-card-lead {
+  grid-column: span 2;
+}
+
+.team-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+
+.team-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.team-avatar {
+  display: grid;
+  flex: 0 0 3rem;
+  height: 3rem;
+  place-items: center;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 50%;
+  background-color: rgba(56, 189, 248, 0.12);
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.team-card h3 {
+  font-size: 1.05rem;
+}
+
+.team-role {
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.team-outro {
+  text-align: center;
+}
+
+.team-outro-content {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  max-width: 680px;
+}
+
+.team-outro-content p {
+  margin-bottom: 0.5rem;
+  color: var(--text-muted);
+}
+
 /* Footer */
 .site-footer {
   border-top: 1px solid var(--border);
@@ -301,5 +377,11 @@ a {
   .primary-nav ul {
     flex-direction: column;
     gap: 0.75rem;
+  }
+}
+
+@media (max-width: 655px) {
+  .team-card-lead {
+    grid-column: auto;
   }
 }

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Fiche pédagogique et câblage de la photorésistance (LDR) sur ESP32-S3 pour BrickBot.">
+  <title>Photorésistance (LDR) — Doc Capteurs BrickBot</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+  <!-- En-tête & Navigation (chemins remontés d'un niveau avec ../) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo">Brick<span>Bot</span></a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Ouvrir le menu">
+        ☰
+      </button>
+
+      <nav id="primary-nav" class="primary-nav">
+        <ul>
+          <li><a href="../index.html">Accueil</a></li>
+          <li><a href="../cours.html" class="active">Doc Capteurs</a></li>
+          <li><a href="../ressources.html">Code</a></li>
+          <li><a href="../a-propos.html">L'équipe</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- En-tête de la fiche module -->
+    <section class="hero" style="padding-bottom: 2rem;">
+      <div class="container">
+        <p style="margin-bottom: 1rem;">
+          <a href="../cours.html" class="text-link">← Retour au catalogue des capteurs</a>
+        </p>
+        <span class="tag tag-beginner" style="margin-bottom: 1rem;">Débutant • 3,3 V • Entrée Analogique (Port D / ADC)</span>
+        <h1>Photorésistance (LDR)</h1>
+        <p class="lead">
+          Un composant sensible à la lumière dont la résistance électrique diminue lorsque l'éclairage augmente. Idéal pour détecter la luminosité ambiante ou composer le capteur de couleur maison de BrickBot.
+        </p>
+      </div>
+    </section>
+
+    <!-- Contenu pédagogique basé sur la doc -->
+    <section class="section section-alt">
+      <div class="container" style="display: grid; gap: 2rem;">
+
+        <!-- 1. Principe de fonctionnement -->
+        <article class="card">
+          <h2>1. Comment ça fonctionne ?</h2>
+          <p>
+            Une <strong>LDR</strong> (<em>Light Dependent Resistor</em>) est une résistance variable pilotée par la lumière. Dans l'obscurité totale, sa résistance interne est très élevée (plusieurs centaines de kilo-ohms, voire mégohms) : elle bloque presque tout le courant. À l'inverse, sous une lumière vive, sa résistance chute à quelques centaines d'ohms.
+          </p>
+          <p>
+            Comme un microcontrôleur ne mesure pas directement une résistance mais une <strong>tension électrique</strong>, on associe toujours la LDR à une résistance fixe de <strong>10 kΩ</strong> pour former un <strong>pont diviseur de tension</strong>. Le convertisseur analogique-numérique (ADC) de l'ESP32-S3 transforme ensuite cette tension en une valeur numérique exploitable dans le code.
+          </p>
+        </article>
+
+        <!-- 2. Caractéristiques & Branchement BrickBot -->
+        <div class="cards-grid">
+          <article class="card">
+            <h3>Caractéristiques (Architecture BrickBot)</h3>
+            <ul style="padding-left: 1.25rem; color: var(--text-muted); display: grid; gap: 0.5rem;">
+              <li><strong>Provenance :</strong> Kit Freenove (1 LDR + résistances 10 kΩ)</li>
+              <li><strong>Alimentation :</strong> 3,3 V (rail <code>+3V3</code> de l'ESP32-S3)</li>
+              <li><strong>Consommation :</strong> ~1 mA (pont diviseur inclus)</li>
+              <li><strong>Port attribué :</strong> Port D analogique (<code>GPIO2</code> ou <code>GPIO4</code>)</li>
+              <li><strong>Plage ADC ESP32-S3 :</strong> 0 à 3 100 mV (atténuation 12 dB)</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Câblage sur breadboard / Port D</h3>
+            <p>
+              La LDR n'a pas de polarité (elle se branche dans n'importe quel sens). Pour obtenir une tension qui <strong>augmente avec la lumière</strong> :
+            </p>
+            <ul style="padding-left: 1.25rem; color: var(--text-muted); display: grid; gap: 0.5rem;">
+              <li>Une patte de la LDR reliée au <code>+3V3</code>.</li>
+              <li>L'autre patte reliée à la broche signal (<code>GPIO2</code>) <strong>et</strong> à une résistance de <code>10 kΩ</code> allant vers <code>GND</code>.</li>
+              <li><em>Usage bonus :</em> combinée à la LED RGB du kit, elle permet de mesurer la couleur réfléchie d'une surface.</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- 3. Exemple de code minimal -->
+        <article class="card">
+          <h2>2. Exemple de lecture analogique en C (ESP32-S3)</h2>
+          <p>
+            Sur l'ESP32-S3 (support Arduino v3.x), la fonction <code>analogReadMilliVolts()</code> permet de lire directement la tension calibrée en millivolts sur le Port D :
+          </p>
+          <div class="mockup-card" style="margin-top: 0.5rem;">
+            <div class="mockup-header">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+              <small>lecture_ldr.ino</small>
+            </div>
+            <pre><code>#include &lt;Arduino.h&gt;
+
+const int PIN_LDR = 2; // Port D analogique (GPIO2)
+
+void setup() {
+  Serial.begin(115200);
+  // Configure l'attenuation maximale (plage 0 a 3100 mV sur ESP32-S3)
+  analogSetPinAttenuation(PIN_LDR, ADC_11db);
+}
+
+void loop() {
+  int valeurBrute = analogRead(PIN_LDR);          // Resolution 12 bits (0 a 4095)
+  int tensionMv   = analogReadMilliVolts(PIN_LDR); // Tension reelle en mV
+
+  Serial.printf("Luminosite brute : %d | Tension : %d mV\n", valeurBrute, tensionMv);
+  delay(250);
+}</code></pre>
+          </div>
+        </article>
+
+        <!-- 4. Bouton vers la documentation -->
+        <article class="card" style="text-align: center; align-items: center;">
+          <h2>Documentation complète & Schémas Freenove</h2>
+          <p style="max-width: 600px;">
+            Consultez le manuel officiel du kit Freenove ESP32-S3 (chapitre <em>Photoresistor & LED</em>) pour visualiser le montage du pont diviseur sur breadboard et le brochage complet de la carte.
+          </p>
+          <div class="hero-actions" style="justify-content: center; margin-top: 0.5rem;">
+            <a href="../Freenove_Ultimate_Starter_Kit_for_ESP32_S3-main/Datasheet/ESP32-S3 Pinout.pdf" target="_blank" rel="noopener" class="btn btn-primary">
+              Ouvrir le Pinout ESP32-S3 (PDF)
+            </a>
+            <a href="../Freenove_Ultimate_Starter_Kit_for_ESP32_S3-main/C/" target="_blank" rel="noopener" class="btn btn-secondary">
+              Accéder aux tutos & codes Freenove
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Pied de page -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>BrickBot</strong> — Projet étudiant open-hardware & pédagogique.</p>
+      <p><a href="https://github.com/Robotics-Ydays/site-web" target="_blank" rel="noopener">Code source sur GitHub</a></p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

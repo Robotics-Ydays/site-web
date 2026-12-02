@@ -1,1 +1,142 @@
-#
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RoboLab : apprendre la robotique embarquée sans se ruiner, capteur par capteur.">
+  <title>RoboLab — Robotique éducative open-hardware et modulaire</title>
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+
+  <!-- En-tête & Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="logo">Robo<span>Lab</span></a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Ouvrir le menu">
+        ☰
+      </button>
+
+      <nav id="primary-nav" class="primary-nav">
+        <ul>
+          <li><a href="./index.html" class="active">Accueil</a></li>
+          <li><a href="./cours.html">Cours & Capteurs</a></li>
+          <li><a href="./ressources.html">Ressources & Code</a></li>
+          <li><a href="./a-propos.html">L'équipe</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Section Hero (Accroche) -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="badge">Open-Hardware & Low-Cost</span>
+          <h1>Apprendre la robotique sans se ruiner, capteur par capteur.</h1>
+          <p class="lead">
+            Et si le plus grand frein pour former les ingénieurs de demain n'était pas la complexité du code, mais le prix du matériel ? Découvrez un robot éducatif ultra-modulaire conçu pour les salles de TP.
+          </p>
+          <div class="hero-actions">
+            <a href="./cours.html" class="btn btn-primary">Explorer les cours</a>
+            <a href="./ressources.html" class="btn btn-secondary">Accéder au dépôt code</a>
+          </div>
+        </div>
+
+        <!-- Visuel / Schéma de démonstration -->
+        <figure class="hero-visual">
+          <div class="mockup-card">
+            <div class="mockup-header">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+              <small>sensor_read.c</small>
+            </div>
+            <pre><code>// API standardisée RoboLab
+#include "robolab_hal.h"
+
+void loop(void) {
+    uint16_t dist = sensor_read(PORT_1);
+    if (dist < 15) {
+        chassis_stop();
+    }
+}</code></pre>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Section Problème vs Solution -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>Pourquoi RoboLab ?</h2>
+          <p>Une réponse concrète aux limites des kits pédagogiques traditionnels.</p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="card">
+            <h3>100 % Modulaire</h3>
+            <p>Les capteurs (ultrasons, infrarouges, luminosité, centrale inertielle) se clipsent sans soudure. Moins de câblage, plus de temps pour coder.</p>
+          </article>
+
+          <article class="card">
+            <h3>Coût divisé par 4</h3>
+            <p>Conçu avec des composants standards et open-source pour permettre aux universités d'équiper toute une promotion en autonomie.</p>
+          </article>
+
+          <article class="card">
+            <h3>Progression guidée</h3>
+            <p>Des travaux pratiques structurés du niveau débutant (GPIO, analogique) jusqu'au bas niveau avancé (bus I2C, registres, interruptions).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Aperçu des parcours pédagogiques -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Trois niveaux d'apprentissage</h2>
+          <p>Une montée en compétence progressive sur la programmation embarquée en C.</p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="card level-card">
+            <span class="tag tag-beginner">Débutant</span>
+            <h3>Signaux & Logique</h3>
+            <p>Lecture d'états binaires et conversion analogique-numérique avec capteur infrarouge d'obstacle et photorésistance.</p>
+            <a href="./cours.html#debutant" class="text-link">Voir les modules →</a>
+          </article>
+
+          <article class="card level-card">
+            <span class="tag tag-intermediate">Intermédiaire</span>
+            <h3>Timing & Bus I2C</h3>
+            <p>Mesure de temps de vol (ultrasons HC-SR04) et communication sur bus standardisé I2C avec adressage matériel.</p>
+            <a href="./cours.html#intermediaire" class="text-link">Voir les modules →</a>
+          </article>
+
+          <article class="card level-card">
+            <span class="tag tag-advanced">Avancé</span>
+            <h3>Registres & Temps réel</h3>
+            <p>Manipulation de registres sur centrale inertielle (MPU-6050), odométrie par interruptions et filtrage de données.</p>
+            <a href="./cours.html#avance" class="text-link">Voir les modules →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pied de page -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>RoboLab</strong> — Projet étudiant open-hardware & pédagogique.</p>
+      <p><a href="https://github.com" target="_blank" rel="noopener">Code source sur GitHub</a></p>
+    </div>
+  </footer>
+
+  <script src="./assets/js/main.js" defer></script>
+</body>
+</html>

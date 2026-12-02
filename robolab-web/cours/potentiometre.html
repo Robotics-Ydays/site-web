@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Fiche pédagogique et câblage du potentiomètre rotatif sur ESP32-S3 pour BrickBot.">
+  <title>Potentiomètre rotatif — Doc Capteurs BrickBot</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo">Brick<span>Bot</span></a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Ouvrir le menu">
+        ☰
+      </button>
+
+      <nav id="primary-nav" class="primary-nav">
+        <ul>
+          <li><a href="../index.html">Accueil</a></li>
+          <li><a href="../cours.html" class="active">Doc Capteurs</a></li>
+          <li><a href="../ressources.html">Code</a></li>
+          <li><a href="../a-propos.html">L'équipe</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="padding-bottom: 2rem;">
+      <div class="container">
+        <p style="margin-bottom: 1rem;">
+          <a href="../cours.html" class="text-link">← Retour au catalogue des capteurs</a>
+        </p>
+        <span class="tag tag-beginner" style="margin-bottom: 1rem;">Débutant • 3,3 V • Entrée analogique (ADC)</span>
+        <h1>Potentiomètre rotatif</h1>
+        <p class="lead">
+          Le potentiomètre transforme la rotation de son axe en une tension variable. L’ESP32-S3 mesure cette tension pour régler une consigne, par exemple un seuil ou une vitesse en travaux pratiques.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container" style="display: grid; gap: 2rem;">
+
+        <article class="card">
+          <h2>1. Comment ça fonctionne ?</h2>
+          <p>
+            Un potentiomètre est une résistance variable à trois broches. Les deux broches extérieures sont reliées à <code>3V3</code> et à <code>GND</code> ; la broche centrale (curseur) fournit une tension qui varie quand on tourne l’axe.
+          </p>
+          <p>
+            Cette tension est lue par le convertisseur analogique-numérique (ADC) de l’ESP32-S3. Dans le kit Freenove, le potentiomètre sert notamment à régler une valeur ou à calibrer un seuil pendant un TP.
+          </p>
+        </article>
+
+        <div class="cards-grid">
+          <article class="card">
+            <h3>Caractéristiques (Kit Freenove)</h3>
+            <ul style="padding-left: 1.25rem; color: var(--text-muted); display: grid; gap: 0.5rem;">
+              <li><strong>Quantité dans le kit :</strong> 3 potentiomètres rotatifs</li>
+              <li><strong>Alimentation :</strong> 3,3 V</li>
+              <li><strong>Type de signal :</strong> tension analogique variable</li>
+              <li><strong>Plage ADC indicative :</strong> environ 0 à 3 100 mV avec l’atténuation adaptée</li>
+              <li><strong>Usage en TP :</strong> réglage d’un seuil ou d’une consigne de vitesse</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Câblage sur l’ESP32-S3</h3>
+            <ul style="padding-left: 1.25rem; color: var(--text-muted); display: grid; gap: 0.5rem;">
+              <li>Une broche extérieure vers <code>3V3</code></li>
+              <li>L’autre broche extérieure vers <code>GND</code></li>
+              <li>La broche centrale vers une entrée ADC, par exemple <code>GPIO2</code> (Port D)</li>
+            </ul>
+            <p>
+              N’alimentez pas le potentiomètre en 5 V : la tension appliquée à une entrée de l’ESP32-S3 ne doit pas dépasser sa limite. Vérifiez le brochage retenu avant le montage.
+            </p>
+          </article>
+        </div>
+
+        <article class="card">
+          <h2>2. Exemple de lecture en C (ESP32-S3)</h2>
+          <p>
+            Cet exemple lit la tension du curseur et l’affiche dans le moniteur série. La broche <code>GPIO2</code> est donnée comme exemple d’entrée ADC.
+          </p>
+          <div class="mockup-card" style="margin-top: 0.5rem;">
+            <div class="mockup-header">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+              <small>lecture_potentiometre.ino</small>
+            </div>
+            <pre><code>#include &lt;Arduino.h&gt;
+
+const int PIN_POTENTIOMETRE = 2; // Exemple sur Port D (GPIO2)
+
+void setup() {
+  Serial.begin(115200);
+  analogReadResolution(12);
+}
+
+void loop() {
+  int tensionMilliVolts = analogReadMilliVolts(PIN_POTENTIOMETRE);
+  Serial.print("Potentiometre : ");
+  Serial.print(tensionMilliVolts);
+  Serial.println(" mV");
+  delay(100);
+}</code></pre>
+          </div>
+        </article>
+
+        <article class="card" style="text-align: center; align-items: center;">
+          <h2>Références du projet</h2>
+          <p style="max-width: 600px;">
+            Les sources utilisées pour cette fiche sont regroupées dans le dossier <code>docs</code>.
+          </p>
+          <div class="hero-actions" style="justify-content: center; margin-top: 0.5rem;">
+            <a href="../docs/ESP32-S3-Pinout.pdf" target="_blank" rel="noopener" class="btn btn-primary">
+              Ouvrir le Pinout ESP32-S3 (PDF)
+            </a>
+            <a href="../docs/potentiometre-freenove.ino" target="_blank" rel="noopener" class="btn btn-secondary">
+              Voir l’exemple Freenove
+            </a>
+            <a href="../docs/Ref-capteur.md" target="_blank" rel="noopener" class="btn btn-secondary">
+              Voir la référence des capteurs
+            </a>
+            <a href="../docs/seance-2-budget-puissance.pdf" target="_blank" rel="noopener" class="btn btn-secondary">
+              Voir le PDF de séance
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>BrickBot</strong> — Projet étudiant open-hardware & pédagogique.</p>
+      <p><a href="https://github.com/Robotics-Ydays/site-web" target="_blank" rel="noopener">Code source sur GitHub</a></p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

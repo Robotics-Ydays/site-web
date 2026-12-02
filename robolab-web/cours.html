@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Documentation technique des capteurs, actionneurs et du brochage ESP32-S3 pour BrickBot.">
+  <meta name="description" content="Documentation technique complète des capteurs, actionneurs, moteurs et de l'alimentation ESP32-S3 pour BrickBot.">
   <title>Doc Capteurs — BrickBot</title>
   <link rel="stylesheet" href="./assets/css/style.css">
 </head>
@@ -33,10 +33,10 @@
     <!-- En-tête de la page -->
     <section class="hero" style="padding-bottom: 2rem;">
       <div class="container">
-        <span class="badge">Architecture ESP32-S3 • Kit Freenove & Modules</span>
-        <h1>Documentation des capteurs</h1>
+        <span class="badge">Architecture ESP32-S3 • Kit Freenove & Nomenclature</span>
+        <h1>Documentation des capteurs & modules</h1>
         <p class="lead">
-          Retrouvez les caractéristiques électriques, les ports attribués (A à E) et les fiches techniques locales de chaque capteur et actionneur du robot BrickBot.
+          Catalogue complet des capteurs, actionneurs et modules de puissance retenus pour BrickBot, avec leurs tensions, ports attribués (A à E) et fiches détaillées.
         </p>
         <div class="hero-actions" style="margin-top: 1.5rem;">
           <a href="./docs/brochage.md" target="_blank" rel="noopener" class="btn btn-primary">
@@ -50,93 +50,129 @@
     <section class="section section-alt">
       <div class="container">
         <div class="section-header">
-          <h2>Capteurs principaux</h2>
-          <p>Modules utilisés dans les travaux pratiques de base et la navigation autonome.</p>
+          <h2>Capteurs principaux & Acquisition</h2>
+          <p>Modules utilisés pour la détection d'environnement, la navigation et la mesure batterie.</p>
         </div>
 
         <div class="cards-grid">
 
-          <!-- 1. Boutons & Potentiomètre -->
+          <!-- 1. Boutons poussoirs -->
           <article id="debutant" class="card">
-            <span class="tag tag-beginner">Débutant • 3,3 V • Port D / GPIO</span>
-            <h3>Boutons poussoirs & Potentiomètre</h3>
+            <span class="tag tag-beginner">Débutant • 3,3 V • Entrée GPIO</span>
+            <h3>Boutons poussoirs</h3>
             <p>
-              <strong>Kit Freenove :</strong> Détection de contact binaire (0 ou 1) et entrée analogique variable (ADC 0 à 3 100 mV) pour les premiers tests d'acquisition.
+              <strong>Kit Freenove :</strong> Capteur de contact binaire (état haut/bas) pour déclencher un démarrage de programme ou détecter un choc frontal.
             </p>
-            <a href="./docs/datasheet-entrees-base.pdf" target="_blank" rel="noopener" class="btn btn-secondary" style="margin-top: auto; text-align: center;">
-              Ouvrir la doc (PDF)
+            <a href="./cours/boutons-poussoirs.html" class="btn btn-secondary" style="margin-top: auto; text-align: center;">
+              Ouvrir la doc
             </a>
           </article>
 
-          <!-- 2. Photorésistance (LDR) -->
+          <!-- 2. Potentiomètre rotatif -->
+          <article class="card">
+            <span class="tag tag-beginner">Débutant • 3,3 V • Port D (ADC)</span>
+            <h3>Potentiomètre rotatif</h3>
+            <p>
+              <strong>Kit Freenove :</strong> Module d'entrée analogique variable (0 à 3 100 mV sur l'ADC de l'ESP32-S3) pour calibrer un seuil ou régler une vitesse en TP.
+            </p>
+            <a href="./cours/potentiometre.html" class="btn btn-secondary" style="margin-top: auto; text-align: center;">
+              Ouvrir la doc
+            </a>
+          </article>
+
+          <!-- 3. Photorésistance (LDR) -->
           <article class="card">
             <span class="tag tag-beginner">Débutant • 3,3 V • Port D (ADC)</span>
             <h3>Photorésistance (LDR)</h3>
             <p>
-              <strong>Kit Freenove :</strong> Mesure de l'intensité lumineuse ambiante via pont diviseur sur entrée analogique (GPIO2 / GPIO4). Consommation négligeable (~1 mA).
+              <strong>Kit Freenove :</strong> Mesure de l'intensité lumineuse ambiante via pont diviseur sur entrée analogique (GPIO2 / GPIO4). Consommation ~1 mA.
             </p>
-            <a href="./docs/datasheet-photoresistance-ldr.pdf" target="_blank" rel="noopener" class="btn btn-secondary" style="margin-top: auto; text-align: center;">
-              Ouvrir la doc (PDF)
+            <a href="./cours/photoresistance-ldr.html" class="btn btn-secondary" style="margin-top: auto; text-align: center;">
+              Ouvrir la doc
             </a>
           </article>
 
-          <!-- 3. Capteur de couleur fait maison -->
+          <!-- 4. Capteur de couleur fait maison -->
           <article class="card">
             <span class="tag tag-beginner">Débutant • 3,3 V • LED RGB + LDR</span>
             <h3>Capteur de couleur « fait maison »</h3>
             <p>
-              <strong>Kit Freenove :</strong> Éclaire la surface successivement en rouge, vert et bleu avec la LED RGB (résistance 220 Ω) et mesure la lumière réfléchie via la LDR.
+              <strong>Kit Freenove :</strong> Éclaire la surface successivement en rouge, vert et bleu via la LED RGB (220 Ω) et mesure la lumière réfléchie avec la LDR (~20 mA).
             </p>
-            <a href="./docs/fiche-capteur-couleur.pdf" target="_blank" rel="noopener" class="btn btn-secondary" style="margin-top: auto; text-align: center;">
-              Ouvrir la fiche (PDF)
+            <a href="./cours/capteur-couleur.html" class="btn btn-secondary" style="margin-top: auto; text-align: center;">
+              Ouvrir la doc
             </a>
           </article>
 
-          <!-- 4. Température & Humidité (DHT11 / Thermistance) -->
+          <!-- 5. Capteur DHT11 -->
           <article class="card">
-            <span class="tag tag-beginner">Débutant • 3,3 V • Numérique / ADC</span>
-            <h3>Température DHT11 & Thermistance CTN</h3>
+            <span class="tag tag-beginner">Débutant • 3,3 V • Numérique 1-fil</span>
+            <h3>Température & Humidité (DHT11)</h3>
             <p>
-              <strong>Kit Freenove :</strong> Mesure de température ambiante en numérique sur un fil (DHT11, 0,5 à 2,5 mA) ou en analogique avec la thermistance CTN.
+              <strong>Kit Freenove :</strong> Capteur numérique envoyant la température et l'humidité sur une broche de données (0,5 à 2,5 mA en mesure).
             </p>
-            <a href="./docs/datasheet-dht11.pdf" target="_blank" rel="noopener" class="btn btn-secondary" style="margin-top: auto; text-align: center;">
-              Ouvrir la doc (PDF)
+            <a href="./cours/dht11.html" class="btn btn-secondary" style="margin-top: auto; text-align: center;">
+              Ouvrir la doc
             </a>
           </article>
 
-          <!-- 5. Suiveur de ligne TCRT5000 -->
+          <!-- 6. Thermistance CTN -->
+          <article class="card">
+            <span class="tag tag-beginner">Débutant • 3,3 V • Port D (ADC)</span>
+            <h3>Thermistance (CTN)</h3>
+            <p>
+              <strong>Kit Freenove :</strong> Variante analogique du module température : sa résistance varie selon la chaleur, permettant d'aborder la loi de Steinhart-Hart.
+            </p>
+            <a href="./cours/thermistance-ctn.html" class="btn btn-secondary" style="margin-top: auto; text-align: center;">
+              Ouvrir la doc
+            </a>
+          </article>
+
+          <!-- 7. Suiveur de ligne TCRT5000 -->
           <article class="card">
             <span class="tag tag-beginner">Débutant • 3,3 V • Infrarouge</span>
             <h3>Suiveur de ligne (TCRT5000)</h3>
             <p>
-              <strong>Module dédié :</strong> Couple LED infrarouge et phototransistor (~20 mA) permettant de détecter les contrastes au sol pour le suivi de trajectoire.
+              <strong>Module dédié :</strong> Couple LED infrarouge et phototransistor (~20 mA) détectant les contrastes clair/foncé au sol pour le suivi de ligne.
             </p>
-            <a href="./docs/datasheet-tcrt5000.pdf" target="_blank" rel="noopener" class="btn btn-secondary" style="margin-top: auto; text-align: center;">
-              Ouvrir la doc (PDF)
+            <a href="./cours/suiveur-tcrt5000.html" class="btn btn-secondary" style="margin-top: auto; text-align: center;">
+              Ouvrir la doc
             </a>
           </article>
 
-          <!-- 6. Capteur Ultrason HC-SR04 -->
+          <!-- 8. Mesure de tension batterie (VBAT) -->
+          <article class="card">
+            <span class="tag tag-intermediate">Intermédiaire • ADC • GPIO1</span>
+            <h3>Mesure tension batterie (VBAT)</h3>
+            <p>
+              <strong>Pont diviseur 10 kΩ / 10 kΩ :</strong> Permet à l'ESP32-S3 de surveiller en temps réel le niveau des cellules Li-ion 18650 (3,0 à 4,2 V) sur GPIO1.
+            </p>
+            <a href="./cours/mesure-vbat.html" class="btn btn-secondary" style="margin-top: auto; text-align: center;">
+              Ouvrir la doc
+            </a>
+          </article>
+
+          <!-- 9. Capteur Ultrason HC-SR04 -->
           <article id="intermediaire" class="card">
             <span class="tag tag-intermediate">Intermédiaire • 5 V • Port C</span>
             <h3>Capteur Ultrason (HC-SR04)</h3>
             <p>
               <strong>Kit Freenove :</strong> Mesure de distance par temps de vol (15 mA). Alimenté en 5 V avec pont diviseur (1 kΩ / 2 kΩ) sur la broche Echo vers l'ESP32-S3.
             </p>
-            <a href="./docs/datasheet-hc-sr04.pdf" target="_blank" rel="noopener" class="btn btn-secondary" style="margin-top: auto; text-align: center;">
-              Ouvrir la doc (PDF)
+            <a href="./cours/ultrason-hc-sr04.html" class="btn btn-secondary" style="margin-top: auto; text-align: center;">
+              Ouvrir la doc
             </a>
           </article>
 
-          <!-- 7. Capteurs de vitesse à fourche (LM393) -->
+          <!-- 10. Capteurs de vitesse à fourche (LM393) -->
           <article id="avance" class="card">
             <span class="tag tag-advanced">Avancé • 3,3 V • Interruptions</span>
             <h3>Capteurs de vitesse à fourche (×2)</h3>
             <p>
-              <strong>Modules dédiés (LM393) :</strong> Fourches optiques comptant les impulsions des disques d'encodeur sur les roues (GPIO10-11 gauche, GPIO12-13 droite).
+              <strong>Modules dédiés (LM393) :</strong> Fourches optiques (~10 mA/pc) lisant les disques d'encodeur des roues sur GPIO10-11 (gauche) et GPIO12-13 (droite).
             </p>
-            <a href="./docs/datasheet-lm393-fourche.pdf" target="_blank" rel="noopener" class="btn btn-secondary" style="margin-top: auto; text-align: center;">
-              Ouvrir la doc (PDF)
+            <a href="./cours/capteurs-vitesse-fourche.html" class="btn btn-secondary" style="margin-top: auto; text-align: center;">
+              Ouvrir la doc
             </a>
           </article>
 
@@ -144,49 +180,73 @@
       </div>
     </section>
 
-    <!-- Section 2 : Modules bonus & Actionneurs -->
+    <!-- Section 2 : Motorisation, Actionneurs & Modules bonus -->
     <section class="section">
       <div class="container">
         <div class="section-header">
-          <h2>Modules bonus & Actionneurs</h2>
-          <p>Extensions disponibles dans le kit Freenove pour les projets avancés (bus I2C et PWM).</p>
+          <h2>Motorisation, Actionneurs & Modules bonus</h2>
+          <p>Pilotes moteurs, signaux visuels/sonores et extensions sur bus I2C (Ports A et B).</p>
         </div>
 
         <div class="cards-grid">
 
-          <!-- 8. Centrale inertielle MPU-6050 -->
+          <!-- 11. Pilote moteur TB6612FNG & Moteurs TT -->
+          <article class="card">
+            <span class="tag tag-intermediate">Actionneur • 5 V / 3,3 V • PWM</span>
+            <h3>Pilote TB6612FNG & Moteurs TT (×2)</h3>
+            <p>
+              <strong>Propulsion :</strong> Double pont en H pilotant les 2 moteurs réducteurs (GPIO5-7 et GPIO15-18). Nécessite une rampe PWM (300 ms) au démarrage.
+            </p>
+            <a href="./cours/pilote-tb6612fng-moteurs.html" class="btn btn-secondary" style="margin-top: auto; text-align: center;">
+              Ouvrir la doc
+            </a>
+          </article>
+
+          <!-- 12. Module LEDs & Buzzers -->
+          <article class="card">
+            <span class="tag tag-beginner">Débutant • 3,3 V • Sortie GPIO / PWM</span>
+            <h3>Module LEDs & Buzzers</h3>
+            <p>
+              <strong>Kit Freenove :</strong> Retours visuels (LED témoin sur GPIO47 avec résistance 220 Ω) et alertes sonores via buzzers actif et passif.
+            </p>
+            <a href="./cours/leds-buzzers.html" class="btn btn-secondary" style="margin-top: auto; text-align: center;">
+              Ouvrir la doc
+            </a>
+          </article>
+
+          <!-- 13. Centrale inertielle MPU-6050 -->
           <article class="card">
             <span class="tag tag-advanced">Avancé • 3,3 V • Bus I2C (Ports A/B)</span>
             <h3>Accéléromètre & Gyroscope (MPU-6050)</h3>
             <p>
               <strong>Kit Freenove :</strong> Centrale inertielle 6 axes sur bus I2C (GPIO8 SDA, GPIO9 SCL) pour mesurer l'inclinaison et la rotation du châssis.
             </p>
-            <a href="./docs/datasheet-mpu6050.pdf" target="_blank" rel="noopener" class="btn btn-secondary" style="margin-top: auto; text-align: center;">
-              Ouvrir la doc (PDF)
+            <a href="./cours/mpu-6050.html" class="btn btn-secondary" style="margin-top: auto; text-align: center;">
+              Ouvrir la doc
             </a>
           </article>
 
-          <!-- 9. Écran LCD I2C -->
+          <!-- 14. Écran LCD I2C -->
           <article class="card">
             <span class="tag tag-intermediate">Intermédiaire • Bus I2C (Ports A/B)</span>
-            <h3>Écran LCD I2C</h3>
+            <h3>Écran LCD I2C (LCD1602)</h3>
             <p>
-              <strong>Kit Freenove :</strong> Module d'affichage alphanumérique sur bus I2C permettant d'afficher l'état des capteurs ou la tension batterie sans PC.
+              <strong>Kit Freenove :</strong> Afficheur alphanumérique sur bus I2C permettant d'afficher l'état des capteurs ou la tension batterie sans PC.
             </p>
-            <a href="./docs/datasheet-lcd-i2c.pdf" target="_blank" rel="noopener" class="btn btn-secondary" style="margin-top: auto; text-align: center;">
-              Ouvrir la doc (PDF)
+            <a href="./cours/ecran-lcd-i2c.html" class="btn btn-secondary" style="margin-top: auto; text-align: center;">
+              Ouvrir la doc
             </a>
           </article>
 
-          <!-- 10. Servomoteur SG90 & Buzzers -->
+          <!-- 15. Servomoteur SG90 -->
           <article class="card">
             <span class="tag tag-intermediate">Actionneur • 5 V • Signal PWM</span>
-            <h3>Servomoteur (SG90) & Buzzers</h3>
+            <h3>Servomoteur (SG90)</h3>
             <p>
-              <strong>Kit Freenove :</strong> Micro-servo (pointe jusqu'à 650 mA sur le rail 5 V) pour actionner une pince et buzzers actif/passif pour les retours sonores.
+              <strong>Kit Freenove :</strong> Micro-servo orientable (10 mA au repos, jusqu'à 650 mA en pointe sur le rail 5 V) pour actionner une pince ou orienter un capteur.
             </p>
-            <a href="./docs/datasheet-sg90.pdf" target="_blank" rel="noopener" class="btn btn-secondary" style="margin-top: auto; text-align: center;">
-              Ouvrir la doc (PDF)
+            <a href="./cours/servomoteur-sg90.html" class="btn btn-secondary" style="margin-top: auto; text-align: center;">
+              Ouvrir la doc
             </a>
           </article>
 
@@ -199,7 +259,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p><strong>BrickBot</strong> — Projet étudiant open-hardware & pédagogique.</p>
-      <p><a href="https://github.com" target="_blank" rel="noopener">Code source sur GitHub</a></p>
+      <p><a href="https://github.com/Robotics-Ydays/site-web" target="_blank" rel="noopener">Code source sur GitHub</a></p>
     </div>
   </footer>
 

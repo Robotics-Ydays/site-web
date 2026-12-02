@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Fiche pédagogique et câblage des boutons poussoirs sur ESP32-S3 pour BrickBot.">
+  <title>Boutons poussoirs — Doc Capteurs BrickBot</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+  <!-- En-tête & Navigation (chemins remontés d'un niveau avec ../) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo">Brick<span>Bot</span></a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Ouvrir le menu">
+        ☰
+      </button>
+
+      <nav id="primary-nav" class="primary-nav">
+        <ul>
+          <li><a href="../index.html">Accueil</a></li>
+          <li><a href="../cours.html" class="active">Doc Capteurs</a></li>
+          <li><a href="../ressources.html">Code</a></li>
+          <li><a href="../a-propos.html">L'équipe</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- En-tête de la fiche module -->
+    <section class="hero" style="padding-bottom: 2rem;">
+      <div class="container">
+        <p style="margin-bottom: 1rem;">
+          <a href="../cours.html" class="text-link">← Retour au catalogue des capteurs</a>
+        </p>
+        <span class="tag tag-beginner" style="margin-bottom: 1rem;">Débutant • 3,3 V • Entrée Numérique (GPIO)</span>
+        <h1>Boutons poussoirs</h1>
+        <p class="lead">
+          Le capteur le plus simple de la robotique : un interrupteur mécanique momentané permettant de détecter une action utilisateur ou un choc mécanique (pare-chocs).
+        </p>
+      </div>
+    </section>
+
+    <!-- Contenu pédagogique basé sur la doc -->
+    <section class="section section-alt">
+      <div class="container" style="display: grid; gap: 2rem;">
+
+        <!-- 1. Principe de fonctionnement -->
+        <article class="card">
+          <h2>1. Comment ça fonctionne ?</h2>
+          <p>
+            Un bouton poussoir est un interrupteur à rappel par ressort : il ne laisse passer le courant que tant qu'il est maintenu enfoncé. Dès qu'on le relâche, le circuit s'ouvre à nouveau.
+          </p>
+          <p>
+            Dans le kit Freenove, les boutons (petits et gros formats) possèdent <strong>4 broches reliées deux à deux</strong> en interne. Lorsque l'on appuie sur le bouton, les deux paires de broches entrent en contact, faisant passer l'état logique lu par le microcontrôleur de <code>0</code> (LOW) à <code>1</code> (HIGH) — ou inversement selon le câblage choisi.
+          </p>
+        </article>
+
+        <!-- 2. Caractéristiques & Branchement BrickBot -->
+        <div class="cards-grid">
+          <article class="card">
+            <h3>Caractéristiques (Kit Freenove)</h3>
+            <ul style="padding-left: 1.25rem; color: var(--text-muted); display: grid; gap: 0.5rem;">
+              <li><strong>Quantité dans le kit :</strong> 4 petits + 4 gros boutons poussoirs</li>
+              <li><strong>Tension logique :</strong> 3,3 V (rail <code>+3V3</code> de l'ESP32-S3)</li>
+              <li><strong>Type de signal :</strong> Numérique binaire (<code>HIGH</code> / <code>LOW</code>)</li>
+              <li><strong>Usage sur BrickBot :</strong> Bouton de démarrage de mission ou capteur de contact frontal</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Câblage & Résistance de rappel</h3>
+            <p>
+              Une broche d'entrée ne doit jamais rester « en l'air » (flottante), sinon elle capte des parasites électriques et change d'état aléatoirement.
+            </p>
+            <p>
+              <strong>Deux solutions simples :</strong> relier une résistance externe de <strong>10 kΩ</strong> du kit vers la masse (<em>pull-down</em>), ou activer directement la résistance interne de l'ESP32-S3 dans le code avec <code>INPUT_PULLUP</code> (le bouton relie alors simplement la broche à <code>GND</code>).
+            </p>
+          </article>
+        </div>
+
+        <!-- 3. Exemple de code minimal -->
+        <article class="card">
+          <h2>2. Exemple de lecture en C (ESP32-S3)</h2>
+          <p>
+            Exemple utilisant la résistance <em>pull-up</em> interne de la carte Freenove (aucune résistance externe requise : le bouton est simplement branché entre la broche et <code>GND</code>) :
+          </p>
+          <div class="mockup-card" style="margin-top: 0.5rem;">
+            <div class="mockup-header">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+              <small>lecture_bouton.ino</small>
+            </div>
+            <pre><code>#include &lt;Arduino.h&gt;
+
+const int PIN_BOUTON = 14; // Exemple sur Port C (GPIO14)
+
+void setup() {
+  Serial.begin(115200);
+  // Active la résistance interne : état HIGH au repos, LOW quand appuyé
+  pinMode(PIN_BOUTON, INPUT_PULLUP);
+}
+
+void loop() {
+  if (digitalRead(PIN_BOUTON) == LOW) {
+    Serial.println("Bouton appuyé !");
+    delay(200); // Anti-rebond mécanique simple
+  }
+}</code></pre>
+          </div>
+        </article>
+
+        <!-- 4. Bouton vers la documentation -->
+        <article class="card" style="text-align: center; align-items: center;">
+          <h2>Documentation complète & Schémas Freenove</h2>
+          <p style="max-width: 600px;">
+            Consultez le manuel officiel du kit Freenove ESP32-S3 (chapitre <em>Button & LED</em>) pour voir les schémas détaillés sur breadboard et le brochage complet de la carte.
+          </p>
+          <div class="hero-actions" style="justify-content: center; margin-top: 0.5rem;">
+            <a href="../Freenove_Ultimate_Starter_Kit_for_ESP32_S3-main/Datasheet/ESP32-S3 Pinout.pdf" target="_blank" rel="noopener" class="btn btn-primary">
+              Ouvrir le Pinout ESP32-S3 (PDF)
+            </a>
+            <a href="../Freenove_Ultimate_Starter_Kit_for_ESP32_S3-main/C/" target="_blank" rel="noopener" class="btn btn-secondary">
+              Accéder aux tutos & codes Freenove
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Pied de page -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>BrickBot</strong> — Projet étudiant open-hardware & pédagogique.</p>
+      <p><a href="https://github.com/Robotics-Ydays/site-web" target="_blank" rel="noopener">Code source sur GitHub</a></p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>
